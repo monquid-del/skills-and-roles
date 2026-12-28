@@ -1,4 +1,16 @@
+---
+name: taste-as-primitive
+description: Conceptual reference paper describing aesthetic taste as a first-class primitive in multi-agent design systems. Use as background research; do not dispatch as an operational Agent.
+type: reference
+layer: specialist-reference
+status: reference
+version: "1.0"
+source_path: "skills-and-roles-main/more skills/taste-as-primitive.md"
+---
+
 # Taste as a First-Class Primitive in Multi-Agent Design Systems
+
+> **Classification:** Conceptual reference paper, not an operational Agent prompt. Do not dispatch this document as an Agent.
 
 ## Abstract
 
