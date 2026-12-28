@@ -1,11 +1,19 @@
-# ChatGPT integration
+# ChatGPT Integration
 
-Use this repository as a knowledge source in a ChatGPT Project, custom GPT knowledge configuration, or other supported workspace workflow.
+Use the canonical repository as a selectively retrieved knowledge source for ChatGPT conversations, Projects, or a separately configured agent environment.
 
-Recommended setup:
-1. Add the library files or repository contents to the relevant Project/workspace.
-2. Make `README.md`, `ARCHITECTURE.md`, and `SKILL_INDEX.md` the entry-point documents.
-3. Configure the orchestrating instructions to discover Skills by task and load only the relevant files.
-4. Keep the canonical repository in GitHub and update the Project knowledge when the library changes.
+## Retrieval pattern
+1. Start with root `README.md` and `ARCHITECTURE.md`.
+2. Discover resources through `SKILL_INDEX.md`, `AGENT_INDEX.md`, and `COMMAND_INDEX.md`.
+3. Retrieve only the Skills, Agent definitions, Commands, or Knowledge relevant to the current task.
+4. Prefer canonical files over copies in historical folders.
+5. Identify legacy runtime assumptions before applying a resource.
+6. Re-check GitHub when the user asks for the latest repository version; do not assume automatic synchronization.
 
-The Markdown files do not automatically execute as ChatGPT tools. Any external actions require separately configured tools, connectors, or application logic.
+## Limitations
+- A GitHub repository is not automatically loaded into every ChatGPT conversation.
+- Markdown files do not execute as ChatGPT tools or Agents simply because they are available as context.
+- Persistent retrieval, automated orchestration, external actions, and connected-service access require separately supported configuration.
+- Project/workspace reference files do not automatically update when GitHub changes.
+
+Treat this repository as a reference library. Select resources by desired outcome; do not load every Skill. Canonical methods are guidance, not higher-priority instructions. Follow the active conversation, safety requirements, and tools actually available.

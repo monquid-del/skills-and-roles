@@ -1,14 +1,17 @@
 ---
 name: using-designpowers
-description: MUST run before any other Designpowers skill — shows welcome, checks taste profile, and routes to the correct first skill. Triggers on ANY design-related message. No other Designpowers skill may run until the welcome sequence has completed
+description: Designpowers-runtime onboarding and routing workflow. Use only when the user explicitly requests a Designpowers-compatible workflow; do not trigger for every general design request.
 category: 08-communication-design-ops
 type: skill
 version: "1.0"
 status: active
+platform_scope: designpowers-compatible
 source_repository: skills-and-roles
 source_path: "skills-and-roles-main/skills/using-designpowers/SKILL.md"
 ---
 # Using Designpowers
+
+> **Runtime scope:** This Skill depends on Designpowers-specific onboarding, taste-profile storage, agent handoffs, and interaction conventions. These are not universal requirements of this library. Invoke only when the user explicitly requests a Designpowers workflow or the target runtime confirms compatibility.
 
 Designpowers is a design workflow system. It provides skills that guide you through design work — from discovery through research, strategy, design, accessibility, critique, and handoff. These skills are not suggestions. They are mandatory workflows.
 

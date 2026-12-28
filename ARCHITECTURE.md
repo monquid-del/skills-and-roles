@@ -1,73 +1,56 @@
 # Architecture
 
 ## Design intent
+Maintain one canonical, platform-adaptable knowledge library connecting strategic reasoning with product, experience, service, research, technology, leadership, and operations. Integrations are adapters, not alternative sources of truth.
 
-One platform-independent knowledge library with modular Skills, role-based Agents, executable workflow Commands, and supporting Knowledge. Platform integrations are adapters, not the source of truth.
+## Information model
+| Entity | Definition | Typical artifact |
+|---|---|---|
+| Core | Shared operating principles and orchestration | `core/*.md` |
+| Agent | Role with responsibilities, judgment boundaries, inputs, outputs | `agents/**` |
+| Skill | Reusable method or capability | `skills/**/SKILL.md` |
+| Command | Repeatable workflow combining resources | `commands/**/*.md` |
+| Knowledge | Frameworks, models, and reference material | `knowledge/**` |
+| Integration | Runtime-specific loading and invocation guidance | `integrations/**` |
 
-## Layers
+## Skill domains
+| Domain | Skills |
+|---|---:|
+| 01 Strategy & Business | 18 |
+| 02 Research & Insights | 18 |
+| 03 Product & Experience Design | 47 |
+| 04 Service & Customer Experience | 4 |
+| 05 Design Systems & Technology | 13 |
+| 06 Analytics & Experimentation | 10 |
+| 07 Leadership & Organization | 27 |
+| 08 Communication & Design Operations | 35 |
+| **Total** | **172** |
 
-1. **Core** — orchestration rules, strategic profile, and shared thinking principles.
-2. **Agents** — core reasoning roles and specialist roles.
-3. **Skills** — reusable capabilities, each with one primary responsibility.
-4. **Commands** — repeatable workflows that invoke one or more Skills.
-5. **Knowledge** — frameworks, methodologies, principles, and references.
-6. **Integrations** — platform-specific loading and invocation guidance.
+Each Skill has one primary home. Cross-domain relevance belongs in links and metadata, not duplicate files.
 
-## Eight primary Skill domains
+## Agent status
+**Active core:** Orchestrator, Strategist, Critic, Executor.  
+**Proposed core extensions:** Analyst, Storyteller. Do not present these as active runtime agents until activation rules, interfaces, and evaluation have been tested.  
+**Specialist records:** 10 operational Agent definitions and one conceptual reference paper; see `AGENT_INDEX.md`.
 
-- **01-strategy-business — Strategy & Business:** 18 Skills.
-- **02-research-insights — Research & Insights:** 18 Skills.
-- **03-product-experience-design — Product & Experience Design:** 47 Skills.
-- **04-service-customer-experience — Service & Customer Experience:** 4 Skills.
-- **05-design-systems-technology — Design Systems & Technology:** 13 Skills.
-- **06-analytics-experimentation — Analytics & Experimentation:** 10 Skills.
-- **07-leadership-organization — Leadership & Organization:** 27 Skills.
-- **08-communication-design-ops — Communication & Design Operations:** 35 Skills.
+## Conditional routing
+The Orchestrator starts from the desired outcome and selects the smallest useful set of resources. Strategist, specialist roles, Critic, Analyst, Executor, and Storyteller are activated only when their contribution is material. This is not a mandatory linear chain.
 
-## Agent model
+## File contracts
+Skills require YAML frontmatter: `name`, `description`, `category`, `type`, `version`, `status`, `source_repository`, `source_path`. New or substantially revised Skills should document purpose, activation, inputs, method, outputs, quality criteria, limitations, and related resources.
 
-- Core agents: Orchestrator, Strategist, Critic, Executor, Analyst, Storyteller.
-- Specialist agents: 11 preserved source roles.
-- Analyst and Storyteller are marked `proposed` because the source describes them as future extensions, not fully specified active agents.
-- The strategic profile is a cross-cutting behavioral profile, not an additional agent.
+Agents should state purpose, status, responsibilities, operating rules, inputs, outputs, handoff contract, and provenance. Commands should state trigger, outcome, prerequisites, steps, resources, output, and completion criteria. Knowledge documents should identify source, intended use, limitations, and related resources.
 
-## Activation flow
+## Platform neutrality
+Canonical content should not assume a specific runtime, local filesystem, tool name, dispatch syntax, or UI interaction. Put unavoidable runtime-specific behaviour in `integrations/`, label platform scope, and state limitations. Do not silently rewrite canonical methods for a platform.
 
-1. Orchestrator classifies the request and identifies the desired outcome.
-2. Strategist frames context and the underlying problem when strategic understanding is needed.
-3. Specialist agents are selected for domain-specific work.
-4. Skills are loaded selectively according to their `description`, `When to Use`, inputs, and task requirements.
-5. Critic challenges consequential assumptions and recommendations.
-6. Analyst supports evidence interpretation when relevant.
-7. Executor defines implementation, ownership, metrics, and timing.
-8. Storyteller packages the result for its audience when communication is required.
+## Preservation and lifecycle
+- `source_archive/`: original source record.
+- `olderfiles/`: historical working snapshot.
+- Root folders: maintained canonical library.
+- `MIGRATION_MAP.csv`: provenance mapping.
 
-This is a flexible routing model, not a mandatory linear chain for every request.
+Lifecycle: Draft → Review → Active → Deprecated → Archived. Mark Active only after structure, references, activation conditions, and runtime assumptions are reviewed.
 
-## Skill file contract
-
-Each Skill uses a folder containing `SKILL.md`, with frontmatter fields:
-- `name`
-- `description`
-- `category`
-- `type`
-- `version`
-- `status`
-- `source_repository`
-- `source_path`
-
-The source body is preserved. Future Skills should additionally document purpose, activation conditions, inputs, method, outputs, quality criteria, related Skills, and references where applicable.
-
-## Platform strategy
-
-The canonical content is Markdown and YAML frontmatter. Platform folders contain guidance only:
-- `generic/`: platform-neutral discovery and routing.
-- `chatgpt/`: instructions for importing or referencing the library in a ChatGPT Project or custom agent environment; not a native executable plugin.
-- `claude/`: guidance for adapting folder-based Skills and commands to Claude Code conventions.
-- `gemini/`: guidance for adapting the library to Gemini CLI or extensions.
-
-Platform-specific source files are preserved in `source_archive/`. Adapters must not silently rewrite canonical Skill content.
-
-## Preservation and traceability
-
-`source_archive/` contains the original source files from both repositories, excluding macOS metadata. `MIGRATION_MAP.csv` maps every source Skill, Agent, and Command to its canonical destination.
+## Validation
+Check frontmatter, unique names, valid categories, index paths, counts, internal links, provenance, status consistency, runtime assumptions, and archive separation. Structural checks do not prove methodological quality or runtime compatibility; those require expert review and execution tests.
